@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einstein Nap 개인정보 처리방침 · Privacy Policy</title><link rel="icon" href="icon.png"><style>body{margin:0;background:#0f0d0a;color:#ece4d3;font:16px/1.75 -apple-system,'Apple SD Gothic Neo','Segoe UI',sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 22px 80px}a{color:#c9a35b}h1{font-size:28px;line-height:1.3}
+h2{font-size:21px;margin-top:40px}strong{color:#f4ead6}hr{border:0;border-top:1px solid #2c261d;margin:48px 0}
+nav{display:flex;gap:16px;margin-bottom:24px;font-size:14px}img.icon{width:72px;height:72px;border-radius:16px}</style></head><body><main>
+<nav><img class="icon" src="icon.png" alt=""><a href="index.html">지원 · Support</a><a href="privacy.html">개인정보 처리방침 · Privacy</a></nav>
+<h1>개인정보처리방침 (초안)</h1>
+<blockquote>
+<p><strong>초안입니다.</strong> 앱스토어 제출 전에 다음 일을 해야 한다.<br />
+- 법률 검토를 받는다.<br />
+- 연락처를 채운다.<br />
+- 공개 URL에 올린다.</p>
+<p>URL이 생기면 설정 화면과 App Store Connect에 연결한다.</p>
+<p>이 문서는 2026-12-06 코드 기준으로 작성했다. 데이터 흐름이 바뀌면 이 문서도 함께 고친다.</p>
+</blockquote>
+<p>시행일: (출시일)</p>
+<h2>한 줄 요약</h2>
+<p>아인슈타인 낮잠은 개인정보를 수집하지 않습니다. 녹음, 메모, 설정은 모두 이 기기 안에만 저장되고, 개발자 서버나 제3자에게 보내지 않습니다. 앱에는 광고나 분석 도구가 없고, 회원 가입도 없습니다.</p>
+<h2>1. 기기에 저장되는 정보</h2>
+<p>아래 정보는 앱 안의 데이터베이스와 앱 전용 폴더에만 저장됩니다.</p>
+<table>
+<thead>
+<tr>
+<th>정보</th>
+<th>언제 생기나</th>
+<th>언제 지워지나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>낮잠 기록: 주제, 시작 시각, 가만히 누운 시각, 깨운 시각과 깨운 이유, 기다린 시간, 평가, 회차별 요약 숫자(소리 크기, 코골이 횟수, 움직임 횟수, 분당 호흡 수와 숨의 규칙성)</td>
+<td>낮잠을 할 때</td>
+<td>앱을 삭제할 때</td>
+</tr>
+<tr>
+<td>타임라인 값: 회차마다 5초 단위로 줄인 소리 크기(가장 큰 값과 평균, dB), 가장 큰 흔들림, 움직임으로 셌는지 여부, 분당 호흡 수, 그리고 가만히 누운 시각 같은 앱의 판단 시각. 소리 자체나 녹음은 들어 있지 않습니다.</td>
+<td>낮잠을 할 때(회차당 최대 2시간 분량)</td>
+<td>낮잠 기록과 함께, 앱을 삭제할 때</td>
+</tr>
+<tr>
+<td>아이디어 메모: 받아 적은 글, 주제</td>
+<td>깨어나서 말하거나 적을 때</td>
+<td>메모를 삭제하거나 앱을 삭제할 때</td>
+</tr>
+<tr>
+<td>음성 메모 녹음 파일</td>
+<td>깨어나서 말할 때. 아무 말 없이 곧바로 끝낸 아주 짧은 녹음은 저장하지 않습니다.</td>
+<td>메모를 삭제하거나 앱을 삭제할 때</td>
+</tr>
+<tr>
+<td>학습한 개인 지연 시간</td>
+<td>평가할 때</td>
+<td>설정에서 초기화하거나 앱을 삭제할 때</td>
+</tr>
+<tr>
+<td>그 밖의 설정(테마, 깨우는 방식, 받아 적는 언어 등)</td>
+<td>설정을 바꿀 때</td>
+<td>앱을 삭제할 때</td>
+</tr>
+</tbody>
+</table>
+<h2>2. 마이크, 음성 인식, 움직임 센서</h2>
+<ul>
+<li><strong>낮잠 중 소리 크기 측정</strong></li>
+<li>가만히 누웠는지, 코를 고는지, 숨이 얼마나 고른지 알아보려고 낮잠 중에 마이크로 소리 크기를 잽니다.</li>
+<li>이를 위해 낮잠 동안 임시 녹음 파일을 하나 만들고, 소리 크기만 읽습니다. 이 파일은 깨운 뒤 메모가 끝나면(또는 낮잠이 끝나면) 지우고, 낮잠 중에 앱이 종료되었다면 다음에 앱을 열 때 지웁니다. 받아 적거나 메모로 남기지 않습니다.</li>
+<li><strong>움직임 센서</strong>: 가만히 누웠는지, 열쇠 모드에서 폰을 떨어뜨렸는지 알아보려고 가속도 센서를 씁니다. 같은 신호로 숨의 주기도 계산합니다. 원래 값은 저장하지 않고, 회차별 움직임 횟수와 분당 호흡 수, 그리고 타임라인 그래프를 위한 5초 단위 요약(가장 큰 흔들림, 움직임으로 셌는지 여부, 분당 호흡 수)만 남깁니다. 소리 크기도 같은 5초 단위 요약만 남습니다. 이 요약은 낮잠 기록과 함께 기기 안에만 있고, 낮잠 기록과 함께 지워집니다.</li>
+<li><strong>깬 뒤 받아 적기</strong></li>
+<li>깨어난 뒤 말한 내용은 iPhone의 <strong>기기 내 음성 인식</strong>으로 받아 적습니다.</li>
+<li>기기 내 인식을 쓸 수 없는 언어나 기기에서는 받아 적지 않고, 녹음만 저장합니다. 앱이 음성을 Apple이나 다른 서버로 보내 인식하게 하지 않습니다.</li>
+</ul>
+<h2>3. 기기 밖으로 나가는 경우</h2>
+<ul>
+<li><strong>iCloud 백업</strong>: iPhone의 iCloud 백업을 켜 두었다면, 앱 데이터는 다른 앱처럼 사용자의 iCloud 백업에 포함됩니다. 이 백업은 Apple이 사용자 계정에 보관하며, 개발자는 볼 수 없습니다.</li>
+<li><strong>공유와 내보내기</strong>: 메모 공유나 노트 전체 내보내기를 누르면, 사용자가 고른 앱(메시지, 메모, 메일 등)으로 글이 전달됩니다. 그 뒤의 처리는 그 앱의 정책을 따릅니다.</li>
+<li><strong>알림</strong>: 깨우기 안전망 알림은 기기 안에서 예약되는 로컬 알림이며, 서버를 거치지 않습니다.</li>
+<li><strong>인앱 구매</strong>: 결제와 구매 확인은 Apple의 App Store(StoreKit)가 처리합니다. 앱은 구매 여부만 기기에서 확인하며, 결제 정보나 구매 기록을 개발자에게 보내지 않습니다.</li>
+</ul>
+<p>이 네 경우 말고는 앱이 인터넷으로 데이터를 보내지 않습니다.</p>
+<h2>4. 지우는 방법</h2>
+<ul>
+<li>메모 하나: 메모를 열고 휴지통을 누릅니다. 녹음 파일도 함께 지워집니다.</li>
+<li>학습한 시간: 설정 → 개인 지연 시간 초기화.</li>
+<li>전부: 앱을 삭제하면 기기 안의 모든 데이터가 지워집니다. iCloud 백업에 남은 사본은 iPhone 설정 → [사용자 이름] → iCloud → 저장 공간 관리에서 지울 수 있습니다.</li>
+</ul>
+<h2>5. 어린이</h2>
+<p>이 앱은 어린이를 대상으로 하지 않으며, 누구의 정보도 수집하지 않습니다.</p>
+<h2>6. 바뀌는 경우</h2>
+<p>이 방침을 바꾸면, 앱 업데이트와 이 페이지를 통해 알립니다.</p>
+<h2>7. 연락처</h2>
+<p>운영자: choiminu<br />
+문의: alsdn4590@gmail.com</p>
+<hr />
+<h1>Privacy Policy (draft)</h1>
+<p>Effective: (launch date)</p>
+<h2>Summary</h2>
+<p>Einstein Nap collects no personal data. Recordings, memos, and settings stay on this device and are never sent to the developer or to third parties. The app has no ads, no analytics, and no accounts.</p>
+<h2>1. What is stored on your device</h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Created</th>
+<th>Removed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nap records: topic, start time, when you lay still, wake time and reason, the delay used, your rating, per-round summary numbers (loudness, snore count, movement count, breathing rate and regularity)</td>
+<td>When you nap</td>
+<td>When you delete the app</td>
+</tr>
+<tr>
+<td>Timeline values: for each round, 5-second summaries of sound level (loudest and average, in dB), the strongest movement, whether it counted as movement, breathing rate, and the times of the app's decisions such as when you lay still. No sound or recording is in them.</td>
+<td>When you nap (up to 2 hours per round)</td>
+<td>With the nap record, when you delete the app</td>
+</tr>
+<tr>
+<td>Idea memos: transcribed text, topic</td>
+<td>When you speak or type after waking</td>
+<td>When you delete the memo or the app</td>
+</tr>
+<tr>
+<td>Voice memo recordings</td>
+<td>When you speak after waking. A very short recording ended right away with nothing said is not kept.</td>
+<td>When you delete the memo or the app</td>
+</tr>
+<tr>
+<td>Your learned personal delay</td>
+<td>When you rate a nap</td>
+<td>When you reset it in Settings or delete the app</td>
+</tr>
+<tr>
+<td>Other settings (theme, wake style, transcription language and so on)</td>
+<td>When you change them</td>
+<td>When you delete the app</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Microphone, speech recognition, and motion sensor</h2>
+<ul>
+<li><strong>Sound level during the nap.</strong> During a nap the app measures sound level to notice when you lie still, snore, or breathe more slowly and evenly. For this it keeps one temporary recording during the nap and reads only its loudness. The file is deleted once the memo after a wake ends (or when the nap ends), or the next time the app opens if it was closed mid-nap. It is never transcribed or kept as a memo.</li>
+<li><strong>Motion sensor.</strong> The accelerometer tells the app when you lie still, and in key mode when the phone drops. The same signals give your breathing rhythm. Raw readings are not stored; only a per-round movement count and breathing rate are kept, plus 5-second summaries for the timeline graph (strongest movement, whether it counted as movement, breathing rate). Sound level is kept only as the same 5-second summaries. These stay on the device with the nap record and are deleted with it.</li>
+<li><strong>Transcription after waking.</strong> What you say after waking is transcribed by iPhone's <strong>on-device speech recognition</strong>. Where on-device recognition is not available for your language or device, the app keeps the recording without a transcript. It never sends audio to Apple or any other server for recognition.</li>
+</ul>
+<h2>3. When data leaves the device</h2>
+<ul>
+<li><strong>iCloud Backup.</strong> If iCloud Backup is on, the app's data is included in your backup like any other app's. Apple keeps that backup in your account, and the developer cannot see it.</li>
+<li><strong>Sharing and export.</strong> When you share a memo or export all notes, the text goes to the app you choose (Messages, Notes, Mail and so on). That app's policy applies from there.</li>
+<li><strong>Notifications.</strong> The backup wake-up notification is a local notification scheduled on the device. It does not go through any server.</li>
+<li><strong>In-app purchase.</strong> Payment and purchase checks are handled by Apple's App Store (StoreKit). The app only checks on the device whether you bought it, and sends no payment details or purchase records to the developer.</li>
+</ul>
+<p>Apart from these four cases, the app sends nothing over the internet.</p>
+<h2>4. How to delete</h2>
+<ul>
+<li><strong>One memo:</strong> open it and tap the trash. Its recording is deleted too.</li>
+<li><strong>Learned timing:</strong> Settings → Reset personal delay.</li>
+<li><strong>Everything:</strong> delete the app to remove all data on the device. To remove copies in iCloud Backup, go to Settings → [your name] → iCloud → Manage Storage.</li>
+</ul>
+<h2>5. Children</h2>
+<p>The app is not directed at children and collects no one's data.</p>
+<h2>6. Changes</h2>
+<p>If this policy changes, we will say so in an app update and on this page.</p>
+<h2>7. Contact</h2>
+<p>Operator: choiminu<br />
+Contact: alsdn4590@gmail.com</p></main></body></html>
